@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Booking Management System{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1 class="hero-title">🎯 Welcome to Booking Management System</h1>
+    <p class="hero-subtitle">Professional full-stack web application for managing bookings</p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="stats-container">
+    <div class="stat-card stat-card-primary">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+            <h3>{{ stats.total_bookings }}</h3>
+            <p>Total Bookings</p>
+        </div>
+    </div>
+    
+    <div class="stat-card stat-card-success">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+            <h3>{{ stats.active_bookings }}</h3>
+            <p>Active Bookings</p>
+        </div>
+    </div>
+    
+    <div class="stat-card stat-card-danger">
+        <div class="stat-icon">❌</div>
+        <div class="stat-info">
+            <h3>{{ stats.cancelled_bookings }}</h3>
+            <p>Cancelled Bookings</p>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="section">
+    <h2 class="section-title">🚀 Quick Actions</h2>
+    
+    <div class="action-grid">
+        <a href="{{ url_for('create_booking') }}" class="action-card">
+            <div class="action-icon">➕</div>
+            <h3>Create Booking</h3>
+            <p>Add a new booking to the system</p>
+        </a>
+        
+        <a href="{{ url_for('view_bookings') }}" class="action-card">
+            <div class="action-icon">📋</div>
+            <h3>View All Bookings</h3>
+            <p>See all bookings in the system</p>
+        </a>
+        
+        <a href="{{ url_for('search_booking') }}" class="action-card">
+            <div class="action-icon">🔍</div>
+            <h3>Search Booking</h3>
+            <p>Find a specific booking by ID</p>
+        </a>
+        
+        <a href="{{ url_for('cancel_booking') }}" class="action-card">
+            <div class="action-icon">❌</div>
+            <h3>Cancel Booking</h3>
+            <p>Cancel an existing booking</p>
+        </a>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="section">
+    <h2 class="section-title">✨ Key Features</h2>
+    
+    <div class="features-grid">
+        <div class="feature-item">
+            <span class="feature-icon">🔒</span>
+            <h4>Exception Handling</h4>
+            <p>Standardized error management</p>
+        </div>
+        
+        <div class="feature-item">
+            <span class="feature-icon">📝</span>
+            <h4>Logging System</h4>
+            <p>Comprehensive error logging</p>
+        </div>
+        
+        <div class="feature-item">
+            <span class="feature-icon">🎨</span>
+            <h4>Clean Code</h4>
+            <p>OOP principles & best practices</p>
+        </div>
+        
+        <div class="feature-item">
+            <span class="feature-icon">🔑</span>
+            <h4>Unique IDs</h4>
+            <p>Auto-generated booking IDs</p>
+        </div>
+        
+        <div class="feature-item">
+            <span class="feature-icon">⚡</span>
+            <h4>Fast & Efficient</h4>
+            <p>Optimized performance</p>
+        </div>
+        
+        <div class="feature-item">
+            <span class="feature-icon">🌐</span>
+            <h4>Web-Based</h4>
+            <p>Accessible from anywhere</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

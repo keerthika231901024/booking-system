@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}View Bookings - Booking System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📋 All Bookings</h1>
+    <p>View and manage all bookings in the system</p>
+</div>
+
+<!-- Filter Options -->
+<div class="filter-bar">
+    <a href="{{ url_for('view_bookings') }}" 
+       class="filter-btn {% if not status_filter %}active{% endif %}">
+        📊 All Bookings
+    </a>
+    <a href="{{ url_for('view_bookings', status='ACTIVE') }}" 
+       class="filter-btn {% if status_filter == 'ACTIVE' %}active{% endif %}">
+        ✅ Active Only
+    </a>
+    <a href="{{ url_for('view_bookings', status='CANCELLED') }}" 
+       class="filter-btn {% if status_filter == 'CANCELLED' %}active{% endif %}">
+        ❌ Cancelled Only
+    </a>
+</div>
+
+<!-- Bookings Count -->
+<div class="count-badge">
+    {% if status_filter %}
+        Showing {{ bookings|length }} {{ status_filter }} booking(s)
+    {% else %}
+        Showing {{ bookings|length }} total booking(s)
+    {% endif %}
+</div>
+
+<!-- Bookings List -->
+{% if bookings %}
+    <div class="bookings-grid">
+        {% for booking in bookings %}
+        <div class="booking-card {% if booking.status == 'CANCELLED' %}booking-card-cancelled{% endif %}">
+            <div class="booking-header">
+                <span class="booking-id">
+                    <strong>🎫 {{ booking.booking_id }}</strong>
+                </span>
+                <span class="booking-status status-{{ booking.status|lower }}">
+                    {% if booking.status == 'ACTIVE' %}✅{% else %}❌{% endif %}
+                    {{ booking.status }}
+                </span>
+            </div>
+            
+            <div class="booking-body">
+                <div class="booking-field">
+                    <span class="field-label">👤 Customer:</span>
+                    <span class="field-value">{{ booking.customer_name }}</span>
+                </div>
+                
+                <div class="booking-field">
+                    <span class="field-label">🎫 Service:</span>
+                    <span class="field-value">{{ booking.service_name }}</span>
+                </div>
+                
+                <div class="booking-field">
+                    <span class="field-label">📅 Created:</span>
+                    <span class="field-value">{{ booking.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+                </div>
+            </div>
+            
+            {% if booking.status == 'ACTIVE' %}
+            <div class="booking-actions">
+                <form method="POST" action="{{ url_for('cancel_booking') }}" style="display: inline;">
+                    <input type="hidden" name="booking_id" value="{{ booking.booking_id }}">
+                    <button type="submit" class="btn-small btn-danger" 
+                            onclick="return confirm('Are you sure you want to cancel booking {{ booking.booking_id }}?')">
+                        ❌ Cancel
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>No Bookings Found</h2>
+        <p>
+            {% if status_filter %}
+                No {{ status_filter }} bookings in the system.
+            {% else %}
+                There are no bookings in the system yet.
+            {% endif %}
+        </p>
+        <a href="{{ url_for('create_booking') }}" class="btn btn-primary">
+            ➕ Create Your First Booking
+        </a>
+    </div>
+{% endif %}
+{% endblock %}

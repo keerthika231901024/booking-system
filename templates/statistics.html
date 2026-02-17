@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics - Booking System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 Booking Statistics</h1>
+    <p>Comprehensive overview of all bookings in the system</p>
+</div>
+
+<!-- Main Statistics -->
+<div class="stats-container">
+    <div class="stat-card stat-card-primary">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+            <h3>{{ stats.total_bookings }}</h3>
+            <p>Total Bookings</p>
+        </div>
+    </div>
+    
+    <div class="stat-card stat-card-success">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+            <h3>{{ stats.active_bookings }}</h3>
+            <p>Active Bookings</p>
+        </div>
+    </div>
+    
+    <div class="stat-card stat-card-danger">
+        <div class="stat-icon">❌</div>
+        <div class="stat-info">
+            <h3>{{ stats.cancelled_bookings }}</h3>
+            <p>Cancelled Bookings</p>
+        </div>
+    </div>
+</div>
+
+<!-- Percentage Breakdown -->
+{% if stats.total_bookings > 0 %}
+<div class="section">
+    <h2 class="section-title">📈 Breakdown</h2>
+    
+    <div class="progress-container">
+        <div class="progress-item">
+            <div class="progress-header">
+                <span>✅ Active Bookings</span>
+                <span class="progress-percent">{{ (stats.active_bookings / stats.total_bookings * 100)|round(1) }}%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill progress-fill-success" 
+                     style="width: {{ (stats.active_bookings / stats.total_bookings * 100) }}%">
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-item">
+            <div class="progress-header">
+                <span>❌ Cancelled Bookings</span>
+                <span class="progress-percent">{{ (stats.cancelled_bookings / stats.total_bookings * 100)|round(1) }}%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill progress-fill-danger" 
+                     style="width: {{ (stats.cancelled_bookings / stats.total_bookings * 100) }}%">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Bookings -->
+{% if bookings %}
+<div class="section">
+    <h2 class="section-title">🕒 Recent Bookings (Latest 5)</h2>
+    
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Created At</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings[:5] %}
+                <tr>
+                    <td><strong>{{ booking.booking_id }}</strong></td>
+                    <td>{{ booking.customer_name }}</td>
+                    <td>{{ booking.service_name }}</td>
+                    <td>{{ booking.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>
+                        <span class="status-badge status-{{ booking.status|lower }}">
+                            {% if booking.status == 'ACTIVE' %}✅{% else %}❌{% endif %}
+                            {{ booking.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="section-footer">
+        <a href="{{ url_for('view_bookings') }}" class="btn btn-primary">
+            📋 View All Bookings
+        </a>
+    </div>
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <h2>No Statistics Available</h2>
+    <p>There are no bookings in the system yet.</p>
+    <a href="{{ url_for('create_booking') }}" class="btn btn-primary">
+        ➕ Create Your First Booking
+    </a>
+</div>
+{% endif %}
+{% endblock %}

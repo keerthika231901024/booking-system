@@ -1,0 +1,17 @@
+# Flask Web Framework
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Production WSGI Server
+gunicorn==21.2.0
+
+# Database (SQLite is built-in with Python)
+# For PostgreSQL in production (optional):
+# psycopg2-binary==2.9.9
+
+# Security & Authentication
+# Flask-Login==0.6.3  # Optional: for advanced auth
+# Flask-WTF==1.2.1    # Optional: for CSRF protection
+
+# Additional utilities
+python-dotenv==1.0.0  # For environment variables

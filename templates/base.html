@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Booking Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🎫 Booking & Book Store</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}" class="nav-link">🏠 Home</a></li>
+                
+                {% if session.get('user_id') %}
+                    <!-- Logged in user menu -->
+                    <li><a href="{{ url_for('store') }}" class="nav-link">📚 Store</a></li>
+                    <li><a href="{{ url_for('my_orders') }}" class="nav-link">📦 My Orders</a></li>
+                    <li><a href="{{ url_for('create_booking') }}" class="nav-link">➕ Create</a></li>
+                    <li><a href="{{ url_for('view_bookings') }}" class="nav-link">📋 Bookings</a></li>
+                    <li><a href="{{ url_for('statistics') }}" class="nav-link">📊 Stats</a></li>
+                    <li class="nav-user">👤 {{ session.get('username') }}</li>
+                    <li><a href="{{ url_for('logout') }}" class="nav-link nav-logout">🚪 Logout</a></li>
+                {% else %}
+                    <!-- Guest menu -->
+                    <li><a href="{{ url_for('login') }}" class="nav-link">🔑 Login</a></li>
+                    <li><a href="{{ url_for('register') }}" class="nav-link">📝 Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <span class="alert-icon">
+                            {% if category == 'success' %}✅{% elif category == 'error' %}❌{% else %}ℹ️{% endif %}
+                        </span>
+                        <span class="alert-message">{{ message }}</span>
+                        <button class="alert-close" onclick="this.parentElement.style.display='none'">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Booking Management System | Built with Flask & Python</p>
+            <p class="footer-tech">🐍 Python | 🌐 Flask | 🎨 HTML/CSS | 📝 OOP | 🔒 Exception Handling | 📊 Logging</p>
+        </div>
+    </footer>
+</body>
+</html>

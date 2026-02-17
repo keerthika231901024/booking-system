@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel Booking - Booking System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>❌ Cancel Booking</h1>
+    <p>Enter the booking ID you want to cancel</p>
+</div>
+
+<div class="warning-box">
+    <strong>⚠️ Warning:</strong> This action will cancel the booking. Make sure you have the correct booking ID.
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('cancel_booking') }}" class="booking-form">
+        <div class="form-group">
+            <label for="booking_id" class="form-label">
+                <span class="label-icon">🎫</span>
+                Booking ID to Cancel *
+            </label>
+            <input 
+                type="text" 
+                id="booking_id" 
+                name="booking_id" 
+                class="form-input"
+                placeholder="Enter booking ID (e.g., BK-A7F3K9)"
+                required
+                pattern="BK-[A-Z0-9]{6}"
+                style="text-transform: uppercase;"
+            >
+            <small class="form-help">Format: BK-XXXXXX (e.g., BK-A7F3K9)</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger" 
+                    onclick="return confirm('Are you sure you want to cancel this booking?')">
+                ❌ Cancel Booking
+            </button>
+            <a href="{{ url_for('view_bookings') }}" class="btn btn-secondary">
+                📋 View All Bookings
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="info-box">
+    <h3>ℹ️ Cancellation Information</h3>
+    <ul>
+        <li>Cancelled bookings cannot be reactivated</li>
+        <li>Cancelled bookings remain in the system for record-keeping</li>
+        <li>You can view cancelled bookings using the filter on "View All" page</li>
+        <li>All cancellations are logged with timestamps</li>
+        <li>You can search for a booking before cancelling it</li>
+    </ul>
+</div>
+
+<div class="quick-access">
+    <h3>🔗 Quick Access</h3>
+    <div class="quick-links">
+        <a href="{{ url_for('search_booking') }}" class="quick-link">
+            🔍 Search Booking First
+        </a>
+        <a href="{{ url_for('view_bookings', status='ACTIVE') }}" class="quick-link">
+            ✅ View Active Bookings
+        </a>
+    </div>
+</div>
+{% endblock %}
